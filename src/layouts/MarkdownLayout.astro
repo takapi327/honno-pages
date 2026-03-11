@@ -1,0 +1,27 @@
+---
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+  frontmatter: {
+    title: string
+    description?: string
+    lastModified?: string
+  }
+}
+
+const { frontmatter } = Astro.props
+---
+
+<BaseLayout title={`${frontmatter.title} | Honno`} description={frontmatter.description}>
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-2xl font-bold mb-2">{frontmatter.title}</h1>
+    {
+      frontmatter.lastModified && (
+        <p class="text-sm text-gray-500 mb-8">最終更新日：{frontmatter.lastModified}</p>
+      )
+    }
+    <div class="prose prose-gray max-w-none">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

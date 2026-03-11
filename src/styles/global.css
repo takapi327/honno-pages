@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-shiori-red: #B84C3A;
+  --color-shiori-brown: #5C4A3A;
+  --color-shiori-cream: #D4A86A;
+  --color-honno-bg: #F8F4EF;
+  --color-honno-text: #2A2118;
+  --color-honno-text-secondary: #8A7968;
+}
